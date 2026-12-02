@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Security — Loja Completa | 15% Pix • 10% Cartão até 3x</title>
+  <style>
+    :root {
+      --bg-apple: #f5f5f7;
+      --surface: #ffffff;
+      --surface-soft: #fbfbfd;
+      --black: #000000;
+      --charcoal: #161617;
+      --text: #1d1d1f;
+      --text-muted: #6e6e73;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --emerald: #059669;
+      --danger: #d93025;
+      --border: rgba(0, 0, 0, 0.09);
+      --input-border: #d2d2d7;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --pill: 980px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-apple);
+      color: var(--text);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-strip {
+      background: var(--black);
+      color: #f5f5f7;
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 16px;
+    }
+
+    .top-strip strong {
+      color: #69e2b0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(251, 251, 253, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--black);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .main-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #e8e8ed;
+      padding: 4px;
+      border-radius: var(--pill);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--black);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      width: 210px;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      border-radius: var(--pill);
+      border: 1px solid var(--input-border);
+      background: var(--surface);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input-wrap input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .account-chip {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+      border-radius: var(--pill);
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .account-chip.logged {
+      border-color: var(--emerald);
+      background: rgba(5, 150, 105, 0.08);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .bag-btn {
+      background: var(--charcoal);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--pill);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bag-count {
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--pill);
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #000000 0%, #141416 100%);
+      color: #f5f5f7;
+      padding: 58px 24px 66px;
+    }
+
+    .hero-grid {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      color: #2997ff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 50px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.07;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #a1a1a6;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--pill);
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 12px 22px;
+      border-radius: var(--pill);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .hero-card h3 {
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 13.5px;
+      color: #d2d2d7;
+    }
+
+    .hero-card li span {
+      color: #69e2b0;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .page-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 36px 24px 88px;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-head h2 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .page-head p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+      border-radius: var(--pill);
+      padding: 8px 15px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--charcoal);
+      color: #ffffff;
+      border-color: var(--charcoal);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 6px;
+    }
+
+    .badge-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #bf4800;
+      text-transform: uppercase;
+    }
+
+    .badge-discount {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: rgba(5, 150, 105, 0.10);
+      padding: 3px 10px;
+      border-radius: var(--pill);
+    }
+
+    .img-box {
+      height: 175px;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      max-width: 100%;
+      max-height: 146px;
+      object-fit: contain;
+      transition: transform 0.28s ease;
+    }
+
+    .product-card:hover .img-box img {
+      transform: scale(1.04);
+    }
+
+    .prod-cat {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .prod-title {
+      font-size: 17.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .prod-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      min-height: 36px;
+    }
+
+    .colors-block {
+      margin-bottom: 12px;
+    }
+
+    .colors-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .swatches-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .swatch-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      display: inline-block;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .colors-names {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .price-area {
+      border-top: 1px solid #ececef;
+      padding-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .price-old {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .price-pix {
+      font-size: 21.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 2px 0;
+      color: var(--text);
+    }
+
+    .price-pix span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+    }
+
+    .price-card-3x {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .price-card-3x strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-select {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--pill);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-select:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-quick {
+      background: var(--bg-apple);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+      border-radius: var(--pill);
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ESTILOS DA ABA DE CONTA (LOGIN / CADASTRO / RECUPERAR SENHA) */
+    .auth-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-apple);
+      padding: 5px;
+      border-radius: var(--pill);
+      margin-bottom: 24px;
+    }
+
+    .auth-subtab {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .auth-subtab.active {
+      background: var(--surface);
+      color: var(--black);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .auth-pane {
+      display: none;
+    }
+
+    .auth-pane.active {
+      display: block;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--input-border);
+      background: var(--surface-soft);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field-group input:focus {
+      border-color: var(--blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .auth-feedback {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      display: none;
+    }
+
+    .auth-feedback.ok {
+      display: block;
+      background: rgba(5, 150, 105, 0.10);
+      color: var(--emerald);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .auth-feedback.err {
+      display: block;
+      background: rgba(217, 48, 37, 0.08);
+      color: var(--danger);
+      border: 1px solid rgba(217, 48, 37, 0.25);
+    }
+
+    .profile-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .profile-box p {
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(6px);
+      z-index: 240;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-apple);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-hero-img {
+      height: 180px;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-hero-img img {
+      max-height: 150px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .inner-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-apple);
+      padding: 4px;
+      border-radius: var(--pill);
+      margin-bottom: 16px;
+    }
+
+    .inner-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: var(--pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .inner-tab.active {
+      background: var(--surface);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .inner-pane {
+      display: none;
+      margin-bottom: 18px;
+    }
+
+    .inner-pane.active {
+      display: block;
+    }
+
+    .option-group {
+      margin-bottom: 14px;
+    }
+
+    .option-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .option-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt-chip {
+      border: 1px solid var(--input-border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .opt-chip.selected {
+      border-color: var(--blue);
+      background: rgba(0, 113, 227, 0.08);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .info-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .drawer-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-bg.open {
+      display: flex;
+    }
+
+    .drawer-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.16);
+    }
+
+    .drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid #ececef;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 22px;
+    }
+
+    .bag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f2f2f5;
+    }
+
+    .bag-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .bag-meta {
+      flex: 1;
+    }
+
+    .bag-meta h4 {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .bag-meta span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .bag-meta strong {
+      font-size: 13px;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-ctrl button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--input-border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .payment-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-btn {
+      border: 1px solid var(--input-border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pay-btn.active {
+      border-color: var(--blue);
+      background: rgba(0, 113, 227, 0.08);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .drawer-foot {
+      padding: 18px 22px;
+      border-top: 1px solid #ececef;
+      background: var(--surface-soft);
+    }
+
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .sum-line.total {
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--input-border);
+    }
+
+    /* Ícone flutuante WhatsApp sem exibição do número */
+    .wa-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+      z-index: 190;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .wa-fab:hover {
+      background: #1ebe5d;
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .wa-fab svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input-wrap {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <strong>Apple Security</strong> — <strong>15% OFF no Pix</strong> e <strong>10% OFF nos cartões em até 3x</strong> • iPhone 18 ao 13, Watch, iPad, iMac, Fones e Acessórios.
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="switchTab('inicio')">
+        <div class="brand-logo"></div>
+        <div>
+          <span class="brand-name">Apple Security</span>
+          <span class="brand-tag">15% Pix • 10% Cartão até 3x</span>
+        </div>
+      </div>
+
+      <nav class="main-tabs" aria-label="Navegação principal">
+        <button class="nav-tab active" data-tab="inicio" onclick="switchTab('inicio', this)">Início</button>
+        <button class="nav-tab" data-tab="produtos" onclick="switchTab('produtos', this)">Produtos</button>
+        <button class="nav-tab" data-tab="seguranca" onclick="switchTab('seguranca', this)">Segurança</button>
+        <button class="nav-tab" data-tab="pedido" onclick="switchTab('pedido', this)">Meu Pedido</button>
+        <button class="nav-tab" data-tab="conta" onclick="switchTab('conta', this)">Minha Conta</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-input-wrap">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Buscar aparelho ou cor..." />
+        </div>
+        <button class="account-chip" id="headerAccountBtn" onclick="switchTab('conta')">
+          Entrar / Cadastrar
+        </button>
+        <button class="bag-btn" onclick="toggleCart()">
+          <span>Sacola</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="tab-inicio" class="tab-section active">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">Apple Security • 15% Pix / 10% Cartão até 3x</div>
+          <h1>Linha iPhone 18 ao 13, Watch, iPad, iMac, Fones e Acessórios.</h1>
+          <p>
+            Veja as cores disponíveis de cada aparelho e acessório, crie sua conta para acompanhar seus pedidos e finalize com 15% de desconto no Pix ou 10% nos cartões em até 3x.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchTab('produtos')">Explorar catálogo completo</button>
+            <button class="btn-outline-light" onclick="openAuthMode('cadastro')">Criar Conta Apple Security</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Condições Apple Security</h3>
+          <ul>
+            <li><span>✓</span><strong>15% OFF no Pix:</strong> Desconto à vista sobre o preço base.</li>
+            <li><span>✓</span><strong>10% OFF nos cartões em até 3x:</strong> Parcelamento facilitado com desconto.</li>
+            <li><span>✓</span><strong>Cores detalhadas por modelo:</strong> Consulte cada cor disponível no card e na configuração.</li>
+            <li><span>✓</span><strong>Área do Cliente integrada:</strong> Cadastro, Login e Recuperação de Senha.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-wrap">
+      <div class="page-head">
+        <div>
+          <h2>Destaques</h2>
+          <p>Cores disponíveis exibidas em cada aparelho e selecionáveis na configuração.</p>
+        </div>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section id="tab-produtos" class="tab-section">
+    <div class="page-wrap">
+      <div class="page-head">
+        <div>
+          <h2>Catálogo Completo</h2>
+          <p>15% de desconto no Pix ou 10% de desconto nos cartões em até 3x.</p>
+        </div>
+        <span id="catalogCounter" style="font-size:13px;color:var(--text-muted);font-weight:500;"></span>
+      </div>
+
+      <div class="cat-pills" id="catPills">
+        <button class="cat-pill active" onclick="setCategory('Todos', this)">Todos</button>
+        <button class="cat-pill" onclick="setCategory('iPhone 18', this)">iPhone 18</button>
+        <button class="cat-pill" onclick="setCategory('iPhone 17', this)">iPhone 17</button>
+        <button class="cat-pill" onclick="setCategory('iPhone 16', this)">iPhone 16</button>
+        <button class="cat-pill" onclick="setCategory('iPhone 15', this)">iPhone 15</button>
+        <button class="cat-pill" onclick="setCategory('iPhone 14', this)">iPhone 14</button>
+        <button class="cat-pill" onclick="setCategory('iPhone 13', this)">iPhone 13</button>
+        <button class="cat-pill" onclick="setCategory('Apple Watch', this)">Apple Watch</button>
+        <button class="cat-pill" onclick="setCategory('iPad', this)">iPad</button>
+        <button class="cat-pill" onclick="setCategory('iMac', this)">iMac</button>
+        <button class="cat-pill" onclick="setCategory('Fones de Ouvido', this)">Fones de Ouvido</button>
+        <button class="cat-pill" onclick="setCategory('Acessórios', this)">Acessórios</button>
+      </div>
+
+      <div class="grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <section id="tab-seguranca" class="tab-section">
+    <div class="page-wrap">
+      <div class="page-head">
+        <div>
+          <h2>Segurança Apple Security</h2>
+          <p>Transparência nos preços, conferência e envio protegido.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>1. 15% OFF no Pix e 10% OFF nos Cartões até 3x</h3>
+        <p>Os descontos são aplicados automaticamente sobre o preço base conforme a forma de pagamento selecionada na sacola.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>2. Conferência de Serial e Integridade</h3>
+        <p>Verificação de número de série, cor/acabamento, estado e funcionamento antes do despacho.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>3. Atendimento Direto</h3>
+        <p>Clique no ícone do WhatsApp no canto inferior direito para iniciar o atendimento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-pedido" class="tab-section">
+    <div class="page-wrap">
+      <div class="page-head">
+        <div>
+          <h2>Resumo do Seu Pedido</h2>
+          <p>Revise os itens, cores e capacidades escolhidas antes de enviar.</p>
+        </div>
+      </div>
+
+      <div class="info-card" id="orderSummaryCard">
+        <p style="color:var(--text-muted);">Nenhum item adicionado ainda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVA ABA: MINHA CONTA (FAZER LOGIN, CADASTRAR-SE, RECUPERAR SENHA) -->
+  <section id="tab-conta" class="tab-section">
+    <div class="page-wrap">
+      <div class="page-head">
+        <div>
+          <h2>Minha Conta Apple Security</h2>
+          <p>Faça login, crie seu cadastro ou recupere sua senha.</p>
+        </div>
+      </div>
+
+      <div class="auth-shell" id="authGuestContainer">
+        <div class="auth-subtabs">
+          <button type="button" class="auth-subtab active" data-auth="login" onclick="switchAuthSubtab('login')">Fazer Login</button>
+          <button type="button" class="auth-subtab" data-auth="cadastro" onclick="switchAuthSubtab('cadastro')">Cadastrar-se</button>
+          <button type="button" class="auth-subtab" data-auth="recuperar" onclick="switchAuthSubtab('recuperar')">Recuperar Senha</button>
+        </div>
+
+        <!-- PANE 1: FAZER LOGIN -->
+        <form class="auth-pane active" id="authPane-login" onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label for="loginEmail">E-mail cadastrado</label>
+            <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required />
+          </div>
+          <div class="field-group">
+            <label for="loginPassword">Senha</label>
+            <input type="password" id="loginPassword" placeholder="Digite sua senha" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Entrar na Conta</button>
+
+          <div class="auth-links">
+            <button type="button" class="link-btn" onclick="switchAuthSubtab('recuperar')">Esqueci minha senha</button>
+            <span>Não tem conta? <button type="button" class="link-btn" onclick="switchAuthSubtab('cadastro')">Cadastre-se</button></span>
+          </div>
+          <div class="auth-feedback" id="loginFeedback"></div>
+        </form>
+
+        <!-- PANE 2: CADASTRAR-SE -->
+        <form class="auth-pane" id="authPane-cadastro" onsubmit="handleRegister(event)">
+          <div class="field-group">
+            <label for="regName">Nome completo</label>
+            <input type="text" id="regName" placeholder="Ex.: João Silva" required />
+          </div>
+          <div class="field-group">
+            <label for="regEmail">E-mail</label>
+            <input type="email" id="regEmail" placeholder="seuemail@exemplo.com" required />
+          </div>
+          <div class="field-group">
+            <label for="regPhone">Telefone / WhatsApp</label>
+            <input type="tel" id="regPhone" placeholder="(21) 99999-9999" required />
+          </div>
+          <div class="field-group">
+            <label for="regPassword">Crie uma senha (mín. 6 caracteres)</label>
+            <input type="password" id="regPassword" minlength="6" placeholder="Crie sua senha" required />
+          </div>
+          <div class="field-group">
+            <label for="regPasswordConfirm">Confirmar senha</label>
+            <input type="password" id="regPasswordConfirm" minlength="6" placeholder="Repita a senha" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Concluir Cadastro</button>
+
+          <div class="auth-links">
+            <span>Já possui conta? <button type="button" class="link-btn" onclick="switchAuthSubtab('login')">Fazer login</button></span>
+          </div>
+          <div class="auth-feedback" id="registerFeedback"></div>
+        </form>
+
+        <!-- PANE 3: RECUPERAR SENHA -->
+        <form class="auth-pane" id="authPane-recuperar" onsubmit="handleRecoverPassword(event)">
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+            Informe o e-mail cadastrado e defina uma nova senha de acesso para a sua conta.
+          </p>
+          <div class="field-group">
+            <label for="recEmail">E-mail da conta</label>
+            <input type="email" id="recEmail" placeholder="seuemail@exemplo.com" required />
+          </div>
+          <div class="field-group">
+            <label for="recNewPassword">Nova senha (mín. 6 caracteres)</label>
+            <input type="password" id="recNewPassword" minlength="6" placeholder="Digite a nova senha" required />
+          </div>
+          <div class="field-group">
+            <label for="recConfirmPassword">Confirmar nova senha</label>
+            <input type="password" id="recConfirmPassword" minlength="6" placeholder="Confirme a nova senha" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Redefinir Senha</button>
+
+          <div class="auth-links">
+            <button type="button" class="link-btn" onclick="switchAuthSubtab('login')">Voltar para Login</button>
+            <button type="button" class="link-btn" onclick="switchAuthSubtab('cadastro')">Criar novo cadastro</button>
+          </div>
+          <div class="auth-feedback" id="recoverFeedback"></div>
+        </form>
+      </div>
+
+      <!-- PAINEL DO USUÁRIO LOGADO -->
+      <div class="auth-shell" id="authLoggedContainer" style="display:none;">
+        <div class="profile-box" id="loggedProfileDetails"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="switchTab('produtos')">Ir para Produtos</button>
+          <button type="button" class="btn-quick" onclick="logoutUser()">Sair da Conta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-bg" id="productModal" onclick="if(event.target === this) closeProductModal()">
+    <div class="modal-panel" id="productModalBody"></div>
+  </div>
+
+  <div class="drawer-bg" id="cartDrawer" onclick="if(event.target === this) toggleCart()">
+    <aside class="drawer-box">
+      <div class="drawer-head">
+        <div>
+          <h3 style="font-size:17px;font-weight:600;">Sua Sacola</h3>
+          <span style="font-size:12px;color:var(--emerald);font-weight:600;">15% Pix • 10% Cartão até 3x</span>
+        </div>
+        <button class="close-circle" onclick="toggleCart()">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="bagList"></div>
+
+      <div class="drawer-foot">
+        <div class="payment-toggle">
+          <button type="button" class="pay-btn active" id="payPixBtn" onclick="setPaymentMethod('pix')">
+            Pix (15% OFF)
+          </button>
+          <button type="button" class="pay-btn" id="payCardBtn" onclick="setPaymentMethod('card3x')">
+            Cartão até 3x (10% OFF)
+          </button>
+        </div>
+
+        <div class="sum-line">
+          <span>Preço base:</span>
+          <s id="bagOriginal" style="color:var(--text-muted);">R$ 0,00</s>
+        </div>
+        <div class="sum-line" style="color:var(--emerald);font-weight:600;">
+          <span id="bagDiscountLabel">Desconto Pix (15%):</span>
+          <span id="bagDiscount">- R$ 0,00</span>
+        </div>
+        <div class="sum-line total">
+          <span>Total:</span>
+          <span id="bagTotal">R$ 0,00</span>
+        </div>
+        <div id="bagInstallmentNote" style="font-size:12px;color:var(--text-muted);margin-top:4px;display:none;"></div>
+        <button class="btn-primary" style="width:100%;margin-top:12px;" onclick="sendOrderWhatsApp()">
+          Finalizar Pedido no WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ÍCONE FLUTUANTE WHATSAPP (SEM NÚMERO VISÍVEL) -->
+  <a
+    class="wa-fab"
+    href="https://wa.me/5521966540208?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Apple%20Security%20e%20gostaria%20de%20atendimento."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+    title="WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.73 6.49L3.25 28.75l6.45-1.69A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.56 18.47c-.32.9-1.86 1.72-2.56 1.83-.65.1-1.48.14-2.39-.15-.55-.18-1.26-.41-2.17-.81-3.82-1.65-6.31-5.49-6.5-5.75-.19-.26-1.55-2.06-1.55-3.93s.98-2.79 1.33-3.17c.35-.38.76-.48 1.01-.48.25 0 .5.01.72.02.23.01.54-.09.85.65.32.76 1.08 2.64 1.18 2.83.1.19.16.41.03.67-.13.26-.19.42-.39.65-.19.23-.41.51-.58.68-.19.19-.39.4-.17.78.22.38.98 1.62 2.1 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.26.95-1.11 1.2-1.49.25-.38.51-.32.86-.19.35.13 2.22 1.05 2.6 1.24.38.19.63.29.73.45.1.16.1.93-.22 1.83z"/>
+    </svg>
+  </a>
+
+  <script>
+    const WA_PHONE = "5521966540208";
+    const PIX_DISCOUNT_RATE = 0.15;
+    const CARD_3X_DISCOUNT_RATE = 0.10;
+    const STORAGE_USERS_KEY = "apple_security_users_v1";
+    const STORAGE_SESSION_KEY = "apple_security_session_v1";
+
+    const COLOR_SWATCHES = {
+      "Titânio Preto": "#1f2124",
+      "Titânio Natural": "#b8b0a4",
+      "Titânio Branco": "#f2f1ed",
+      "Titânio Burgundy": "#5c2432",
+      "Titânio Prateado": "#cfd2d6",
+      "Titânio Deserto": "#c2a88d",
+      "Titânio Azul": "#3b4d63",
+      "Preto": "#1c1c1e",
+      "Preto-espacial": "#2c2d30",
+      "Preto-brilhante": "#111113",
+      "Branco": "#f9f9fb",
+      "Azul Claro": "#8ab8e6",
+      "Ultramarino": "#3a66d6",
+      "Verde": "#346751",
+      "Azul": "#4a77a8",
+      "Azul-petróleo": "#285866",
+      "Azul-serra": "#6d9ac0",
+      "Rosa": "#e5a9b4",
+      "Amarelo": "#ead165",
+      "Estelar": "#e9e4da",
+      "Meia-noite": "#1c222b",
+      "Roxo": "#8e7cc3",
+      "Roxo-profundo": "#4b3f5c",
+      "Prateado": "#d4d6da",
+      "Dourado": "#d8be86",
+      "Ouro-rosa": "#dfb1a5",
+      "Grafite": "#4a4b4f",
+      "Laranja": "#e27238",
+      "Terracota": "#b85d43",
+      "Prateado / Branco": "#d4d6da"
+    };
+
+    function getSwatchColor(name) {
+      return COLOR_SWATCHES[name] || "#8e8e93";
+    }
+
+    function makeDeviceSvg(category, title) {
+      const shapes = {
+        iPhone: `<rect x="78" y="14" width="64" height="114" rx="13" fill="#1d1d1f" stroke="#86868b" stroke-width="3"/><rect x="83" y="21" width="54" height="100" rx="9" fill="#2c3e50"/>`,
+        Watch: `<rect x="88" y="6" width="44" height="24" rx="6" fill="#52525b"/><rect x="88" y="120" width="44" height="24" rx="6" fill="#52525b"/><rect x="76" y="28" width="68" height="94" rx="18" fill="#18181b" stroke="#a1a1aa" stroke-width="3"/>`,
+        iPad: `<rect x="52" y="18" width="116" height="114" rx="12" fill="#1d1d1f" stroke="#86868b" stroke-width="3"/><rect x="58" y="24" width="104" height="102" rx="7" fill="#2b4c7e"/>`,
+        iMac: `<rect x="44" y="16" width="132" height="84" rx="8" fill="#1d1d1f" stroke="#86868b" stroke-width="3"/><rect x="50" y="22" width="120" height="72" rx="4" fill="#3b82f6"/><rect x="98" y="100" width="24" height="18" fill="#a1a1a6"/><rect x="80" y="118" width="60" height="6" rx="3" fill="#71717a"/>`,
+        Audio: `<path d="M58 92V76a52 52 0 0 1 104 0v16" fill="none" stroke="#1d1d1f" stroke-width="8" stroke-linecap="round"/><rect x="46" y="74" width="22" height="40" rx="11" fill="#1d1d1f"/><rect x="152" y="74" width="22" height="40" rx="11" fill="#1d1d1f"/>`,
+        Acc: `<rect x="64" y="28" width="92" height="94" rx="16" fill="#e5e5ea" stroke="#86868b" stroke-width="2.5"/><circle cx="110" cy="75" r="22" fill="none" stroke="#0071e3" stroke-width="4"/>`
+      };
+
+      let key = "iPhone";
+      if (category.includes("Watch")) key = "Watch";
+      else if (category === "iPad") key = "iPad";
+      else if (category === "iMac") key = "iMac";
+      else if (category.includes("Fones")) key = "Audio";
+      else if (category.includes("Acessórios")) key = "Acc";
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="150" viewBox="0 0 220 150">
+        <rect width="220" height="150" rx="14" fill="#f5f5f7"/>
+        ${shapes[key]}
+        <text x="110" y="143" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" font-weight="600" fill="#6e6e73">${title.slice(0, 28)}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const products = [
+      // LINHA IPHONE 18
+      {
+        id: "iphone-18-pro-max",
+        category: "iPhone 18",
+        badge: "Linha 18",
+        featured: true,
+        name: "iPhone 18 Pro Max",
+        desc: "Tela ampla de 6,9 pol., acabamento em titânio e sistema Pro avançado.",
+        officialPrice: 12999,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-max-black-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Preto", "Titânio Natural", "Titânio Branco", "Titânio Burgundy"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 1200 },
+          { label: "1 TB", add: 2400 }
+        ],
+        specs: "Tela Super Retina XDR 6,9\", Chip A20 Pro, câmera Pro de alta resolução e USB-C."
+      },
+      {
+        id: "iphone-18-pro",
+        category: "iPhone 18",
+        badge: "Linha 18",
+        featured: true,
+        name: "iPhone 18 Pro",
+        desc: "Tela de 6,3 pol., acabamento em titânio e recursos completos Pro.",
+        officialPrice: 11999,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-natural-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Natural", "Titânio Preto", "Titânio Branco"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 1200 }
+        ],
+        specs: "Tela Super Retina XDR 6,3\", Chip A20 Pro, sistema de câmeras Pro e 5G."
+      },
+      {
+        id: "iphone-18-duo",
+        category: "iPhone 18",
+        badge: "Linha 18",
+        featured: false,
+        name: "iPhone 18 Duo (Dobrável)",
+        desc: "Formato dobrável com tela interna ampla, dobradiça reforçada e titânio.",
+        officialPrice: 19999,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-max-black-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Preto", "Titânio Prateado"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 1500 }
+        ],
+        specs: "Tela interna flexível, tela externa rápida, Chip A20 Pro e USB-C."
+      },
+      {
+        id: "iphone-18-air",
+        category: "iPhone 18",
+        badge: "Linha 18",
+        featured: false,
+        name: "iPhone 18 Air",
+        desc: "Perfil ultrafino, leveza no dia a dia e tela Super Retina XDR.",
+        officialPrice: 10999,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-ultramarine-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Preto", "Branco", "Azul Claro"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 1000 }
+        ],
+        specs: "Design ultrafino, tela OLED de alta definição e carregamento rápido."
+      },
+      {
+        id: "iphone-18",
+        category: "iPhone 18",
+        badge: "Linha 18",
+        featured: false,
+        name: "iPhone 18",
+        desc: "Modelo base da geração 18 com câmera dupla e excelente autonomia.",
+        officialPrice: 8999,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-ultramarine-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Ultramarino", "Preto", "Branco", "Verde"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 900 }
+        ],
+        specs: "Tela Super Retina XDR, câmera dupla avançada e conectividade 5G."
+      },
+
+      // LINHA IPHONE 17
+      {
+        id: "iphone-17-pro-max",
+        category: "iPhone 17",
+        badge: "Linha 17",
+        featured: false,
+        name: "iPhone 17 Pro Max",
+        desc: "Tela de 6,9 pol., sistema de câmeras Pro e bateria de longa duração.",
+        officialPrice: 9800,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-max-black-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Preto", "Titânio Natural", "Titânio Deserto"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 900 }
+        ],
+        specs: "Tela OLED 6,9\", Câmera Pro 48MP e USB-C."
+      },
+      {
+        id: "iphone-17-pro",
+        category: "iPhone 17",
+        badge: "Linha 17",
+        featured: false,
+        name: "iPhone 17 Pro",
+        desc: "Tela de 6,3 pol., acabamento premium e performance de ponta.",
+        officialPrice: 8900,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-natural-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Natural", "Titânio Preto", "Titânio Branco"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 850 }
+        ],
+        specs: "Tela OLED 6,3\", Câmera Pro avançada e USB-C."
+      },
+      {
+        id: "iphone-17",
+        category: "iPhone 17",
+        badge: "Linha 17",
+        featured: false,
+        name: "iPhone 17",
+        desc: "Modelo principal da linha 17 com câmera dupla e tela nítida.",
+        officialPrice: 6600,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-ultramarine-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Ultramarino", "Preto", "Branco", "Verde"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 700 }
+        ],
+        specs: "Tela Super Retina XDR, câmera dupla e carregamento rápido."
+      },
+
+      // LINHA IPHONE 16
+      {
+        id: "iphone-16-pro-max",
+        category: "iPhone 16",
+        badge: "Linha 16",
+        featured: false,
+        name: "iPhone 16 Pro Max",
+        desc: "Tela de 6,9 pol., titânio e controle de câmera.",
+        officialPrice: 7900,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-max-black-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Preto", "Titânio Natural", "Titânio Branco", "Titânio Deserto"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 750 }
+        ],
+        specs: "Tela Super Retina XDR 6,9\", Chip A18 Pro e USB-C."
+      },
+      {
+        id: "iphone-16-pro",
+        category: "iPhone 16",
+        badge: "Linha 16",
+        featured: false,
+        name: "iPhone 16 Pro",
+        desc: "Tela de 6,3 pol., titânio e recursos completos de câmera Pro.",
+        officialPrice: 6900,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-natural-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Natural", "Titânio Preto", "Titânio Branco"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 550 }
+        ],
+        specs: "Tela Super Retina XDR 6,3\", Chip A18 Pro e USB-C."
+      },
+      {
+        id: "iphone-16-plus",
+        category: "iPhone 16",
+        badge: "Linha 16",
+        featured: false,
+        name: "iPhone 16 Plus",
+        desc: "Tela de 6,7 pol., alumínio e bateria de longa duração.",
+        officialPrice: 5600,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-ultramarine-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Ultramarino", "Azul-petróleo", "Rosa", "Preto", "Branco"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 500 }
+        ],
+        specs: "Tela Super Retina XDR 6,7\", Chip A18 e USB-C."
+      },
+      {
+        id: "iphone-16",
+        category: "iPhone 16",
+        badge: "Linha 16",
+        featured: false,
+        name: "iPhone 16",
+        desc: "Tela de 6,1 pol., Chip A18 e câmera dupla de 48MP.",
+        officialPrice: 4950,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-ultramarine-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Ultramarino", "Azul-petróleo", "Rosa", "Preto", "Branco"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 450 }
+        ],
+        specs: "Tela Super Retina XDR 6,1\", Chip A18 e USB-C."
+      },
+
+      // LINHA IPHONE 15
+      {
+        id: "iphone-15-pro-max",
+        category: "iPhone 15",
+        badge: "Linha 15",
+        featured: false,
+        name: "iPhone 15 Pro Max",
+        desc: "Titânio, tela de 6,7 pol., zoom óptico de 5x e USB-C.",
+        officialPrice: 6100,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-max-black-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Preto", "Titânio Natural", "Titânio Azul", "Titânio Branco"],
+        storages: [
+          { label: "256 GB", add: 0 },
+          { label: "512 GB", add: 600 }
+        ],
+        specs: "Tela Super Retina XDR 6,7\", Chip A17 Pro e USB-C."
+      },
+      {
+        id: "iphone-15-pro",
+        category: "iPhone 15",
+        badge: "Linha 15",
+        featured: false,
+        name: "iPhone 15 Pro",
+        desc: "Titânio, tela de 6,1 pol., Botão de Ação e USB-C.",
+        officialPrice: 5200,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-natural-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Natural", "Titânio Preto", "Titânio Azul", "Titânio Branco"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 450 }
+        ],
+        specs: "Tela Super Retina XDR 6,1\", Chip A17 Pro e USB-C."
+      },
+      {
+        id: "iphone-15-plus",
+        category: "iPhone 15",
+        badge: "Linha 15",
+        featured: false,
+        name: "iPhone 15 Plus",
+        desc: "Tela de 6,7 pol., Dynamic Island, câmera de 48MP e USB-C.",
+        officialPrice: 4400,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-plus-blue-select-202309?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Azul", "Rosa", "Amarelo", "Verde", "Preto"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 400 }
+        ],
+        specs: "Tela Super Retina XDR 6,7\", Chip A16 Bionic e USB-C."
+      },
+      {
+        id: "iphone-15",
+        category: "iPhone 15",
+        badge: "Linha 15",
+        featured: false,
+        name: "iPhone 15",
+        desc: "Dynamic Island, câmera principal de 48MP e conexão USB-C.",
+        officialPrice: 3850,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-blue-select-202309?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Azul", "Rosa", "Amarelo", "Verde", "Preto"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 380 }
+        ],
+        specs: "Tela Super Retina XDR 6,1\", Chip A16 Bionic e USB-C."
+      },
+
+      // LINHA IPHONE 14
+      {
+        id: "iphone-14-pro-max",
+        category: "iPhone 14",
+        badge: "Linha 14",
+        featured: false,
+        name: "iPhone 14 Pro Max",
+        desc: "Tela ProMotion de 6,7 pol., Dynamic Island e câmera de 48MP.",
+        officialPrice: 4500,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-max-deep-purple-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Roxo-profundo", "Preto-espacial", "Prateado", "Dourado"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 400 }
+        ],
+        specs: "Tela Super Retina XDR 6,7\", Chip A16 Bionic e câmera 48MP."
+      },
+      {
+        id: "iphone-14-pro",
+        category: "iPhone 14",
+        badge: "Linha 14",
+        featured: false,
+        name: "iPhone 14 Pro",
+        desc: "Tela de 6,1 pol., Dynamic Island e câmera principal de 48MP.",
+        officialPrice: 3900,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-space-black-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Preto-espacial", "Roxo-profundo", "Prateado", "Dourado"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 350 }
+        ],
+        specs: "Tela Super Retina XDR 6,1\", Chip A16 Bionic e câmera 48MP."
+      },
+      {
+        id: "iphone-14-plus",
+        category: "iPhone 14",
+        badge: "Linha 14",
+        featured: false,
+        name: "iPhone 14 Plus",
+        desc: "Tela ampla de 6,7 pol., câmera dupla e bateria duradoura.",
+        officialPrice: 3300,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-plus-blue-select-202209?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Azul", "Meia-noite", "Estelar", "Roxo"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 300 }
+        ],
+        specs: "Tela Super Retina XDR 6,7\", Chip A15 Bionic e câmera dupla."
+      },
+      {
+        id: "iphone-14",
+        category: "iPhone 14",
+        badge: "Linha 14",
+        featured: false,
+        name: "iPhone 14",
+        desc: "Tela de 6,1 pol., Chip A15 Bionic e câmera dupla confiável.",
+        officialPrice: 2850,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-midnight-select-202209?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Meia-noite", "Estelar", "Azul", "Roxo"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 280 }
+        ],
+        specs: "Tela Super Retina XDR 6,1\", Chip A15 Bionic e câmera dupla."
+      },
+
+      // LINHA IPHONE 13
+      {
+        id: "iphone-13-pro-max",
+        category: "iPhone 13",
+        badge: "Linha 13",
+        featured: false,
+        name: "iPhone 13 Pro Max",
+        desc: "Tela ProMotion de 6,7 pol., câmera tripla Pro e ótima autonomia.",
+        officialPrice: 3400,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-max-graphite-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Grafite", "Dourado", "Prateado", "Azul-serra"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 300 }
+        ],
+        specs: "Tela Super Retina XDR 6,7\" 120Hz, Chip A15 Bionic e câmera tripla."
+      },
+      {
+        id: "iphone-13-pro",
+        category: "iPhone 13",
+        badge: "Linha 13",
+        featured: false,
+        name: "iPhone 13 Pro",
+        desc: "Tela ProMotion de 6,1 pol., modo macro e câmera tripla Pro.",
+        officialPrice: 2950,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-sierra-blue-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Azul-serra", "Grafite", "Dourado", "Prateado"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 280 }
+        ],
+        specs: "Tela Super Retina XDR 6,1\" 120Hz, Chip A15 Bionic e câmera tripla."
+      },
+      {
+        id: "iphone-13",
+        category: "iPhone 13",
+        badge: "Linha 13",
+        featured: false,
+        name: "iPhone 13",
+        desc: "Tela de 6,1 pol., Chip A15 Bionic e câmera dupla.",
+        officialPrice: 2250,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pink-select-2021?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Rosa", "Meia-noite", "Estelar", "Azul", "Verde"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 250 }
+        ],
+        specs: "Tela Super Retina XDR 6,1\", Chip A15 Bionic e câmera dupla."
+      },
+      {
+        id: "iphone-13-mini",
+        category: "iPhone 13",
+        badge: "Linha 13",
+        featured: false,
+        name: "iPhone 13 mini",
+        desc: "Formato compacto de 5,4 pol. com Chip A15 Bionic.",
+        officialPrice: 1950,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-mini-blue-select-2021?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Azul", "Meia-noite", "Estelar", "Rosa"],
+        storages: [
+          { label: "128 GB", add: 0 },
+          { label: "256 GB", add: 220 }
+        ],
+        specs: "Tela Super Retina XDR 5,4\", Chip A15 Bionic e câmera dupla."
+      },
+
+      // APPLE WATCH (ÚLTIMOS 3 LANÇAMENTOS)
+      {
+        id: "watch-series-12",
+        category: "Apple Watch",
+        badge: "Lançamento #1",
+        featured: true,
+        name: "Apple Watch Series 12",
+        desc: "Geração mais recente da linha principal com tela sempre ativa e sensores de saúde.",
+        officialPrice: 4800,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/s10-case-42-aluminum-jetblack-nc?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Preto-brilhante", "Prateado", "Ouro-rosa"],
+        storages: [
+          { label: "42mm GPS", add: 0 },
+          { label: "46mm GPS", add: 350 }
+        ],
+        specs: "Tela OLED Sempre Ativa, sensores de saúde e treino, resistência à água."
+      },
+      {
+        id: "watch-ultra-3",
+        category: "Apple Watch",
+        badge: "Lançamento #2",
+        featured: false,
+        name: "Apple Watch Ultra 3",
+        desc: "Caixa em titânio de 49 mm, alta resistência e bateria estendida.",
+        officialPrice: 8200,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ultra2-case-49-titanium-alpine-indigo?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Titânio Natural", "Titânio Preto"],
+        storages: [
+          { label: "49mm GPS + Celular", add: 0 }
+        ],
+        specs: "Caixa em titânio 49mm, GPS de dupla frequência e resistência avançada."
+      },
+      {
+        id: "watch-series-11",
+        category: "Apple Watch",
+        badge: "Lançamento #3",
+        featured: false,
+        name: "Apple Watch Series 11",
+        desc: "Terceira geração recente com ótimo custo-benefício para saúde e notificações.",
+        officialPrice: 3600,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/s10-case-42-aluminum-jetblack-nc?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Preto-brilhante", "Prateado", "Rosa"],
+        storages: [
+          { label: "42mm GPS", add: 0 },
+          { label: "46mm GPS", add: 300 }
+        ],
+        specs: "Tela OLED, monitoramento de atividades e sono e integração com iPhone."
+      },
+
+      // IPAD
+      {
+        id: "ipad-pro-m5",
+        category: "iPad",
+        badge: "iPad",
+        featured: true,
+        name: "iPad Pro M5",
+        desc: "Perfil ultrafino, tela de alta definição e suporte a acessórios Pro.",
+        officialPrice: 12999,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-pro-13-select-wifi-spaceblack-202405?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Preto-espacial", "Prateado"],
+        storages: [
+          { label: "256 GB Wi-Fi", add: 0 },
+          { label: "512 GB Wi-Fi", add: 1500 }
+        ],
+        specs: "Tela de alto contraste, Face ID e compatibilidade com Apple Pencil Pro."
+      },
+      {
+        id: "ipad-air-m4",
+        category: "iPad",
+        badge: "iPad",
+        featured: false,
+        name: "iPad Air M4",
+        desc: "Leve e versátil para estudos, trabalho e mídia com tela Liquid Retina.",
+        officialPrice: 6800,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-11-select-wifi-blue-202405?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Azul", "Preto-espacial", "Estelar", "Roxo"],
+        storages: [
+          { label: "128 GB Wi-Fi", add: 0 },
+          { label: "256 GB Wi-Fi", add: 800 }
+        ],
+        specs: "Tela Liquid Retina, Touch ID e suporte a Apple Pencil."
+      },
+
+      // IMAC
+      {
+        id: "imac-24-m6",
+        category: "iMac",
+        badge: "iMac",
+        featured: false,
+        name: "iMac 24\" M6",
+        desc: "Desktop tudo-em-um com tela Retina 4.5K e design ultrafino.",
+        officialPrice: 16999,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/imac-24-blue-select-202410?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Azul", "Prateado", "Verde", "Rosa", "Amarelo"],
+        storages: [
+          { label: "16GB / 512GB", add: 0 },
+          { label: "24GB / 1TB", add: 2200 }
+        ],
+        specs: "Tela Retina 4.5K de 24 pol., câmera frontal de alta definição e conjunto sem fio."
+      },
+
+      // FONES DE OUVIDO
+      {
+        id: "airpods-pro-3",
+        category: "Fones de Ouvido",
+        badge: "Áudio",
+        featured: false,
+        name: "AirPods Pro 3",
+        desc: "Cancelamento ativo de ruído, modo ambiente e áudio espacial.",
+        officialPrice: 2499,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-pro-2-hero-select-202409?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Branco"],
+        storages: [
+          { label: "Estojo USB-C / MagSafe", add: 0 }
+        ],
+        specs: "Cancelamento ativo de ruído, Áudio Espacial e estojo com recarga sem fio."
+      },
+      {
+        id: "airpods-max-2",
+        category: "Fones de Ouvido",
+        badge: "Áudio",
+        featured: false,
+        name: "AirPods Max 2",
+        desc: "Fones over-ear com cancelamento de ruído e conexão USB-C.",
+        officialPrice: 5800,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-max-select-202409-midnight?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Meia-noite", "Estelar", "Azul", "Roxo", "Laranja"],
+        storages: [
+          { label: "USB-C", add: 0 }
+        ],
+        specs: "Acabamento em alumínio, almofadas respiráveis e áudio de alta fidelidade."
+      },
+
+      // ACESSÓRIOS
+      {
+        id: "capa-magsafe",
+        category: "Acessórios",
+        badge: "Acessório",
+        featured: false,
+        name: "Capa de Silicone com MagSafe",
+        desc: "Ajuste preciso com imãs integrados para alinhamento e recarga sem fio.",
+        officialPrice: 499,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-max-black-titanium-select?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Preto", "Ultramarino", "Azul-petróleo", "Terracota"],
+        storages: [
+          { label: "Linha iPhone Pro Max", add: 0 },
+          { label: "Linha iPhone Pro / Base", add: 0 }
+        ],
+        specs: "Compatível com MagSafe e carregadores padrão Qi2."
+      },
+      {
+        id: "carregador-magsafe-usbc",
+        category: "Acessórios",
+        badge: "Acessório",
+        featured: false,
+        name: "Carregador MagSafe + Fonte USB-C",
+        desc: "Recarga magnética prática com adaptador de energia USB-C.",
+        officialPrice: 699,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-pro-2-hero-select-202409?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Branco"],
+        storages: [
+          { label: "25W MagSafe + 30W USB-C", add: 0 }
+        ],
+        specs: "Conexão magnética estável e cabo trançado USB-C."
+      },
+      {
+        id: "apple-pencil-pro",
+        category: "Acessórios",
+        badge: "Acessório",
+        featured: false,
+        name: "Apple Pencil Pro",
+        desc: "Precisão para desenho, anotações e edição com gestos táteis.",
+        officialPrice: 1399,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-pro-13-select-wifi-spaceblack-202405?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Branco"],
+        storages: [
+          { label: "Padrão", add: 0 }
+        ],
+        specs: "Emparelhamento e recarga magnética na lateral do iPad compatível."
+      },
+      {
+        id: "airtag-pack",
+        category: "Acessórios",
+        badge: "Acessório",
+        featured: false,
+        name: "AirTag (Unidade ou Kit 4)",
+        desc: "Localize chaves, mochilas e objetos com precisão no app Buscar.",
+        officialPrice: 369,
+        image: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-pro-2-hero-select-202409?wid=600&hei=600&fmt=png-alpha",
+        colors: ["Prateado / Branco"],
+        storages: [
+          { label: "1 Unidade", add: 0 },
+          { label: "Kit com 4 Unidades", add: 880 }
+        ],
+        specs: "Busca Precisa com chip Ultra Wideband e alto-falante integrado."
+      }
+    ];
+
+    let activeCategory = "Todos";
+    let searchQuery = "";
+    let paymentMethod = "pix";
+    let bag = [];
+    let currentModalState = null;
+
+    const fmt = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const roundMoney = (val) => Math.round(val * 100) / 100;
+
+    const getPixPrice = (basePrice) => roundMoney(basePrice * (1 - PIX_DISCOUNT_RATE));
+    const getCard3xTotal = (basePrice) => roundMoney(basePrice * (1 - CARD_3X_DISCOUNT_RATE));
+    const getActiveUnitPrice = (basePrice) =>
+      paymentMethod === "pix" ? getPixPrice(basePrice) : getCard3xTotal(basePrice);
+
+    // FUNÇÕES DE AUTENTICAÇÃO (LOGIN, CADASTRO, RECUPERAR SENHA)
+    function getStoredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveStoredUsers(users) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+    }
+
+    function getLoggedUser() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY));
+      } catch {
+        return null;
+      }
+    }
+
+    function setLoggedUser(user) {
+      if (user) localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
+      else localStorage.removeItem(STORAGE_SESSION_KEY);
+      syncAuthUI();
+    }
+
+    function showAuthFeedback(elId, msg, isOk) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = "auth-feedback " + (isOk ? "ok" : "err");
+    }
+
+    function clearAllAuthFeedback() {
+      ["loginFeedback", "registerFeedback", "recoverFeedback"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.className = "auth-feedback";
+          el.textContent = "";
+        }
+      });
+    }
+
+    function switchAuthSubtab(mode) {
+      clearAllAuthFeedback();
+      document.querySelectorAll(".auth-subtab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.auth === mode);
+      });
+      document.querySelectorAll(".auth-pane").forEach((pane) => {
+        pane.classList.remove("active");
+      });
+      const target = document.getElementById("authPane-" + mode);
+      if (target) target.classList.add("active");
+    }
+
+    function openAuthMode(mode) {
+      switchTab("conta");
+      switchAuthSubtab(mode);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const confirm = document.getElementById("regPasswordConfirm").value;
+
+      if (password !== confirm) {
+        showAuthFeedback("registerFeedback", "As senhas digitadas não coincidem.", false);
+        return;
+      }
+
+      const users = getStoredUsers();
+      if (users.some((u) => u.email === email)) {
+        showAuthFeedback("registerFeedback", "Este e-mail já está cadastrado. Faça login ou recupere sua senha.", false);
+        return;
+      }
+
+      const newUser = { name, email, phone, password };
+      users.push(newUser);
+      saveStoredUsers(users);
+      setLoggedUser({ name, email, phone });
+      e.target.reset();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const users = getStoredUsers();
+      const found = users.find((u) => u.email === email && u.password === password);
+
+      if (!found) {
+        showAuthFeedback("loginFeedback", "E-mail ou senha incorretos.", false);
+        return;
+      }
+
+      setLoggedUser({ name: found.name, email: found.email, phone: found.phone });
+      e.target.reset();
+    }
+
+    function handleRecoverPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById("recEmail").value.trim().toLowerCase();
+      const newPass = document.getElementById("recNewPassword").value;
+      const confirmPass = document.getElementById("recConfirmPassword").value;
+
+      if (newPass !== confirmPass) {
+        showAuthFeedback("recoverFeedback", "A confirmação da nova senha não coincide.", false);
+        return;
+      }
+
+      const users = getStoredUsers();
+      const idx = users.findIndex((u) => u.email === email);
+
+      if (idx === -1) {
+        showAuthFeedback("recoverFeedback", "Nenhuma conta encontrada com este e-mail.", false);
+        return;
+      }
+
+      users[idx].password = newPass;
+      saveStoredUsers(users);
+      showAuthFeedback("recoverFeedback", "Senha redefinida com sucesso! Você já pode fazer login.", true);
+      e.target.reset();
+    }
+
+    function logoutUser() {
+      setLoggedUser(null);
+      switchAuthSubtab("login");
+    }
+
+    function syncAuthUI() {
+      const user = getLoggedUser();
+      const headerBtn = document.getElementById("headerAccountBtn");
+      const guestBox = document.getElementById("authGuestContainer");
+      const loggedBox = document.getElementById("authLoggedContainer");
+      const profileDetails = document.getElementById("loggedProfileDetails");
+
+      if (user) {
+        const firstName = user.name.split(" ")[0];
+        headerBtn.textContent = `Olá, ${firstName}`;
+        headerBtn.classList.add("logged");
+        guestBox.style.display = "none";
+        loggedBox.style.display = "block";
+        profileDetails.innerHTML = `
+          <h3 style="font-size:17px;font-weight:600;margin-bottom:8px;">Bem-vindo(a), ${user.name}!</h3>
+          <p><strong>E-mail:</strong> ${user.email}</p>
+          <p><strong>Telefone / WhatsApp:</strong> ${user.phone}</p>
+          <p style="font-size:12px;color:var(--emerald);margin-top:8px;">✓ Seus dados serão preenchidos automaticamente ao finalizar seu pedido.</p>
+        `;
+      } else {
+        headerBtn.textContent = "Entrar / Cadastrar";
+        headerBtn.classList.remove("logged");
+        guestBox.style.display = "block";
+        loggedBox.style.display = "none";
+      }
+      renderOrderTab();
+    }
+
+    function handleImgError(img, category, name) {
+      img.onerror = null;
+      img.src = makeDeviceSvg(category, name);
+    }
+
+    function switchTab(tabName, clickedBtn = null) {
+      document.querySelectorAll(".tab-section").forEach((sec) => sec.classList.remove("active"));
+      const targetSec = document.getElementById("tab-" + tabName);
+      if (targetSec) targetSec.classList.add("active");
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      if (clickedBtn) {
+        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+        clickedBtn.classList.add("active");
+      }
+
+      if (tabName === "pedido") renderOrderTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cardTemplate(p) {
+      const pixPrice = getPixPrice(p.officialPrice);
+      const card3xTotal = getCard3xTotal(p.officialPrice);
+      const card3xParcel = roundMoney(card3xTotal / 3);
+      const swatchesHtml = p.colors
+        .map((c) => `<span class="swatch-dot" style="background:${getSwatchColor(c)}" title="${c}"></span>`)
+        .join("");
+
+      return `
+        <article class="product-card">
+          <div>
+            <div class="card-top">
+              <span class="badge-label">${p.badge}</span>
+              <span class="badge-discount">15% Pix • 10% 3x</span>
+            </div>
+            <div class="img-box">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                loading="lazy"
+                onerror="handleImgError(this, '${p.category}', '${p.name.replace(/'/g, "")}')"
+              />
+            </div>
+            <div class="prod-cat">${p.category}</div>
+            <h3 class="prod-title">${p.name}</h3>
+            <p class="prod-desc">${p.desc}</p>
+            <div class="colors-block">
+              <span class="colors-label">Cores disponíveis:</span>
+              <div class="swatches-row">${swatchesHtml}</div>
+              <div class="colors-names">${p.colors.join(" • ")}</div>
+            </div>
+          </div>
+          <div>
+            <div class="price-area">
+              <div class="price-old">Preço base: <s>${fmt(p.officialPrice)}</s></div>
+              <div class="price-pix">${fmt(pixPrice)} <span>no Pix (15% OFF)</span></div>
+              <div class="price-card-3x">ou <strong>3x de ${fmt(card3xParcel)}</strong> (${fmt(card3xTotal)} com 10% OFF)</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-select" onclick="openProductModal('${p.id}')">Escolher e Configurar</button>
+              <button class="btn-quick" onclick="quickAdd('${p.id}')">+ Sacola</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderLists() {
+      const featuredEl = document.getElementById("featuredGrid");
+      const catalogEl = document.getElementById("catalogGrid");
+      const counterEl = document.getElementById("catalogCounter");
+
+      featuredEl.innerHTML = products.filter((p) => p.featured).map(cardTemplate).join("");
+
+      const filtered = products.filter((p) => {
+        const catOk = activeCategory === "Todos" || p.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const searchOk =
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.colors.some((c) => c.toLowerCase().includes(q));
+        return catOk && searchOk;
+      });
+
+      counterEl.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "itens"}`;
+      catalogEl.innerHTML = filtered.length
+        ? filtered.map(cardTemplate).join("")
+        : `<div style="grid-column:1/-1;background:#fff;border-radius:18px;padding:36px;text-align:center;color:var(--text-muted);">Nenhum produto encontrado.</div>`;
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderLists();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      switchTab("produtos");
+      renderLists();
+    });
+
+    function openProductModal(productId) {
+      const p = products.find((x) => x.id === productId);
+      if (!p) return;
+      currentModalState = {
+        productId: p.id,
+        color: p.colors[0],
+        storageIdx: 0,
+        activeInnerTab: "config"
+      };
+      renderModalContent();
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function renderModalContent() {
+      const p = products.find((x) => x.id === currentModalState.productId);
+      const chosenStorage = p.storages[currentModalState.storageIdx];
+      const originalWithOpt = p.officialPrice + chosenStorage.add;
+      const pixWithOpt = getPixPrice(originalWithOpt);
+      const card3xWithOpt = getCard3xTotal(originalWithOpt);
+      const parcel3x = roundMoney(card3xWithOpt / 3);
+
+      document.getElementById("productModalBody").innerHTML = `
+        <div class="modal-top">
+          <span class="badge-discount">15% Pix • 10% Cartão até 3x</span>
+          <button class="close-circle" onclick="closeProductModal()">&times;</button>
+        </div>
+
+        <div class="modal-hero-img">
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            onerror="handleImgError(this, '${p.category}', '${p.name.replace(/'/g, "")}')"
+          />
+        </div>
+
+        <h3 style="font-size:21px;font-weight:600;margin-bottom:4px;">${p.name}</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">${p.desc}</p>
+
+        <div class="inner-tabs">
+          <button class="inner-tab ${currentModalState.activeInnerTab === "config" ? "active" : ""}" onclick="setInnerTab('config')">
+            Configurar
+          </button>
+          <button class="inner-tab ${currentModalState.activeInnerTab === "specs" ? "active" : ""}" onclick="setInnerTab('specs')">
+            Ficha Técnica
+          </button>
+          <button class="inner-tab ${currentModalState.activeInnerTab === "seguranca" ? "active" : ""}" onclick="setInnerTab('seguranca')">
+            Segurança
+          </button>
+        </div>
+
+        <div class="inner-pane ${currentModalState.activeInnerTab === "config" ? "active" : ""}">
+          <div class="option-group">
+            <label>Cor disponível (${currentModalState.color}):</label>
+            <div class="option-chips">
+              ${p.colors.map((c) => `
+                <button class="opt-chip ${currentModalState.color === c ? "selected" : ""}" onclick="selectColor('${c}')">
+                  <span class="swatch-dot" style="background:${getSwatchColor(c)};width:12px;height:12px;"></span>
+                  <span>${c}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>Versão / Capacidade:</label>
+            <div class="option-chips">
+              ${p.storages.map((s, idx) => `
+                <button class="opt-chip ${currentModalState.storageIdx === idx ? "selected" : ""}" onclick="selectStorage(${idx})">${s.label}</button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="inner-pane ${currentModalState.activeInnerTab === "specs" ? "active" : ""}">
+          <p style="font-size:13.5px;color:var(--text);">${p.specs}</p>
+        </div>
+
+        <div class="inner-pane ${currentModalState.activeInnerTab === "seguranca" ? "active" : ""}">
+          <p style="font-size:13.5px;color:var(--text);">
+            Conferência de número de série, testes de integridade e envio seguro pela <strong>Apple Security</strong>.
+          </p>
+        </div>
+
+        <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px;">
+          <div style="font-size:12px;color:var(--text-muted);">Preço base: <s>${fmt(originalWithOpt)}</s></div>
+          <div style="font-size:22px;font-weight:600;margin-top:2px;">${fmt(pixWithOpt)} <span style="font-size:12px;color:var(--emerald);">no Pix (15% OFF)</span></div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">Cartão em até 3x de <strong style="color:var(--text);">${fmt(parcel3x)}</strong> (${fmt(card3xWithOpt)} com 10% OFF)</div>
+        </div>
+
+        <button class="btn-primary" style="width:100%;" onclick="addConfiguredToBag()">
+          Adicionar à Sacola
+        </button>
+      `;
+    }
+
+    function setInnerTab(tabName) {
+      currentModalState.activeInnerTab = tabName;
+      renderModalContent();
+    }
+
+    function selectColor(color) {
+      currentModalState.color = color;
+      renderModalContent();
+    }
+
+    function selectStorage(idx) {
+      currentModalState.storageIdx = idx;
+      renderModalContent();
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    function addConfiguredToBag() {
+      const p = products.find((x) => x.id === currentModalState.productId);
+      const storage = p.storages[currentModalState.storageIdx];
+      const key = `${p.id}__${currentModalState.color}__${storage.label}`;
+      const unitOriginal = p.officialPrice + storage.add;
+
+      const existing = bag.find((item) => item.key === key);
+      if (existing) existing.qty += 1;
+      else {
+        bag.push({
+          key,
+          id: p.id,
+          name: p.name,
+          category: p.category,
+          image: p.image,
+          color: currentModalState.color,
+          storage: storage.label,
+          unitOriginal,
+          qty: 1
+        });
+      }
+
+      closeProductModal();
+      updateBag();
+      toggleCart(true);
+    }
+
+    function quickAdd(productId) {
+      const p = products.find((x) => x.id === productId);
+      const storage = p.storages[0];
+      const key = `${p.id}__${p.colors[0]}__${storage.label}`;
+      const unitOriginal = p.officialPrice + storage.add;
+
+      const existing = bag.find((item) => item.key === key);
+      if (existing) existing.qty += 1;
+      else {
+        bag.push({
+          key,
+          id: p.id,
+          name: p.name,
+          category: p.category,
+          image: p.image,
+          color: p.colors[0],
+          storage: storage.label,
+          unitOriginal,
+          qty: 1
+        });
+      }
+
+      updateBag();
+      toggleCart(true);
+    }
+
+    function changeBagQty(key, delta) {
+      const idx = bag.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      updateBag();
+    }
+
+    function setPaymentMethod(method) {
+      paymentMethod = method;
+      document.getElementById("payPixBtn").classList.toggle("active", method === "pix");
+      document.getElementById("payCardBtn").classList.toggle("active", method === "card3x");
+      updateBag();
+    }
+
+    function updateBag() {
+      const countEl = document.getElementById("bagCount");
+      const listEl = document.getElementById("bagList");
+      const origEl = document.getElementById("bagOriginal");
+      const discLabelEl = document.getElementById("bagDiscountLabel");
+      const discEl = document.getElementById("bagDiscount");
+      const totalEl = document.getElementById("bagTotal");
+      const instNoteEl = document.getElementById("bagInstallmentNote");
+
+      countEl.textContent = bag.reduce((acc, i) => acc + i.qty, 0);
+      discLabelEl.textContent = paymentMethod === "pix" ? "Desconto Pix (15%):" : "Desconto Cartão até 3x (10%):";
+
+      if (!bag.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:44px 12px;color:var(--text-muted);font-size:13px;">Sua sacola está vazia.</div>`;
+        origEl.textContent = fmt(0);
+        discEl.textContent = `- ${fmt(0)}`;
+        totalEl.textContent = fmt(0);
+        instNoteEl.style.display = "none";
+        renderOrderTab();
+        return;
+      }
+
+      let origSum = 0;
+      let activeSum = 0;
+
+      listEl.innerHTML = bag.map((item) => {
+        const lineOrig = item.unitOriginal * item.qty;
+        const lineActive = getActiveUnitPrice(item.unitOriginal) * item.qty;
+        origSum += lineOrig;
+        activeSum += lineActive;
+
+        return `
+          <div class="bag-item">
+            <img src="${item.image}" alt="${item.name}" onerror="handleImgError(this, '${item.category}', '${item.name.replace(/'/g, "")}')" />
+            <div class="bag-meta">
+              <h4>${item.name}</h4>
+              <span>Cor: ${item.color} • ${item.storage}</span>
+              <strong>${fmt(lineActive)}</strong>
+            </div>
+            <div class="qty-ctrl">
+              <button onclick="changeBagQty('${item.key}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="changeBagQty('${item.key}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const discountVal = roundMoney(origSum - activeSum);
+      origEl.textContent = fmt(origSum);
+      discEl.textContent = `- ${fmt(discountVal)}`;
+      totalEl.textContent = fmt(activeSum);
+
+      if (paymentMethod === "card3x") {
+        instNoteEl.style.display = "block";
+        instNoteEl.textContent = `Em até 3x de ${fmt(roundMoney(activeSum / 3))} (10% OFF)`;
+      } else {
+        instNoteEl.style.display = "none";
+      }
+
+      renderOrderTab();
+    }
+
+    function renderOrderTab() {
+      const card = document.getElementById("orderSummaryCard");
+      const user = getLoggedUser();
+      const userBanner = user
+        ? `<p style="font-size:13px;color:var(--emerald);font-weight:600;margin-bottom:10px;">Cliente identificado: ${user.name} (${user.email})</p>`
+        : `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Quer salvar seus dados para agilizar? <button type="button" class="link-btn" onclick="openAuthMode('login')">Fazer login ou cadastrar-se</button></p>`;
+
+      if (!bag.length) {
+        card.innerHTML = `${userBanner}<p style="color:var(--text-muted);">Nenhum item adicionado até o momento.</p>`;
+        return;
+      }
+
+      const totalActive = bag.reduce((s, i) => s + getActiveUnitPrice(i.unitOriginal) * i.qty, 0);
+      const payLabel = paymentMethod === "pix"
+        ? "Pix (15% OFF)"
+        : `Cartão em até 3x (10% OFF — 3x de ${fmt(roundMoney(totalActive / 3))})`;
+
+      card.innerHTML = `
+        ${userBanner}
+        <h3>Itens Selecionados</h3>
+        <ul style="list-style:none;margin:12px 0 18px;">
+          ${bag.map((i) => `<li style="color:var(--text);">• ${i.qty}x <strong>${i.name}</strong> — Cor: ${i.color} (${i.storage}) — ${fmt(getActiveUnitPrice(i.unitOriginal) * i.qty)}</li>`).join("")}
+        </ul>
+        <p style="font-size:13.5px;color:var(--emerald);font-weight:600;margin-bottom:6px;">Pagamento: ${payLabel}</p>
+        <p style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:14px;">Total: ${fmt(totalActive)}</p>
+        <button class="btn-primary" onclick="sendOrderWhatsApp()">Enviar Pedido no WhatsApp</button>
+      `;
+    }
+
+    function toggleCart(forceOpen = null) {
+      const el = document.getElementById("cartDrawer");
+      if (forceOpen === true) el.classList.add("open");
+      else el.classList.toggle("open");
+    }
+
+    function sendOrderWhatsApp() {
+      if (!bag.length) {
+        alert("Adicione um produto à sacola primeiro.");
+        return;
+      }
+      const user = getLoggedUser();
+      const totalActive = bag.reduce((s, i) => s + getActiveUnitPrice(i.unitOriginal) * i.qty, 0);
+      const payText = paymentMethod === "pix"
+        ? "Pix (15% OFF)"
+        : `Cartão em até 3x (10% OFF — 3x de ${fmt(roundMoney(totalActive / 3))})`;
+
+      const clientBlock = user
+        ? `Cliente: ${user.name} (${user.email} • ${user.phone})\n\n`
+        : "";
+
+      const lines = bag.map((i) => `• ${i.qty}x ${i.name} — Cor: ${i.color} (${i.storage}) — ${fmt(getActiveUnitPrice(i.unitOriginal) * i.qty)}`).join("\n");
+      const text = `Olá, Apple Security! Segue meu pedido:\n\n${clientBlock}${lines}\n\nPagamento: ${payText}\nTotal: ${fmt(totalActive)}`;
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
+
+    renderLists();
+    updateBag();
+    syncAuthUI();
+  </script>
+</body>
+</html>
